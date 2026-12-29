@@ -82,7 +82,9 @@
 
     body {
       margin: 0;
+      width: 100%;
       min-height: 100dvh;
+      overflow-x: hidden;
       background-color: var(--bg);
       background-image:
         radial-gradient(var(--bg-dot) 1px, transparent 1px),
@@ -204,6 +206,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
+      width: 100%;
       background: rgba(252, 251, 248, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--hairline);
@@ -211,20 +214,22 @@
     }
 
     .header-inner {
-      max-width: 1340px;
+      max-width: 1320px;
+      width: 100%;
       margin: 0 auto;
-      padding: 10px 22px;
+      padding-block: 8px;
+      padding-inline: clamp(16px, 2.5vw, 32px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 8px 14px;
       flex-wrap: wrap;
     }
 
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 12px 16px;
+      gap: 8px 12px;
       flex-wrap: wrap;
       min-width: 0;
       max-width: 100%;
@@ -232,20 +237,20 @@
 
     .spec-tag {
       font-family: var(--font-mono);
-      font-size: 0.875rem;
+      font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--ink);
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       max-width: 100%;
     }
 
     .spec-pip {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 3px;
       background: linear-gradient(145deg, var(--amber-bright), var(--amber));
       border: 1px solid rgba(138, 86, 0, 0.45);
@@ -256,12 +261,13 @@
     .readiness-meter {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 5px 12px;
+      gap: 8px;
+      padding: 4px 10px;
       background: var(--well);
       border: 1px solid var(--hairline);
       border-radius: 7px;
       box-shadow: var(--well-shadow);
+      max-width: 100%;
     }
 
     .readiness-label {
@@ -275,7 +281,7 @@
     }
 
     .readiness-bar-track {
-      width: 82px;
+      width: 72px;
       height: 8px;
       background: #CFCBC0;
       border-radius: 4px;
@@ -305,11 +311,15 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
     }
 
     /* Recessed Segmented Hardware Switch */
     .segmented-switch {
       display: inline-flex;
+      flex-wrap: wrap;
+      max-width: 100%;
       background: var(--well);
       border: 1px solid var(--hairline);
       border-radius: 7px;
@@ -329,14 +339,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-block-size: 28px;
-      padding: 4px 11px;
+      min-block-size: 27px;
+      padding: 3px 10px;
       font-size: var(--text-sm);
       font-weight: 500;
       color: var(--ink-muted);
       border-radius: 5px;
       cursor: pointer;
       user-select: none;
+      white-space: nowrap;
       transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
     }
 
@@ -358,14 +369,16 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-block-size: 33px;
-      padding: 5px 12px;
+      min-block-size: 32px;
+      padding: 4px 10px;
       background: linear-gradient(180deg, #FFFFFF 0%, #F7F5EF 100%);
       border: 1px solid var(--hairline-strong);
       border-radius: 6px;
       font-size: var(--text-sm);
       font-weight: 600;
       color: var(--ink);
+      white-space: nowrap;
+      max-width: 100%;
       box-shadow: var(--keycap-shadow);
       transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out), transform 140ms var(--ease-out);
     }
@@ -435,9 +448,12 @@
 
     /* ==================== MAIN WORKBENCH LAYOUT ==================== */
     .workbench-main {
-      max-width: 1340px;
+      max-width: 1320px;
+      width: 100%;
       margin: 0 auto;
-      padding: 22px 22px 132px;
+      padding-top: 14px;
+      padding-bottom: 120px;
+      padding-inline: clamp(16px, 2.5vw, 32px);
     }
 
     .station-panel {
@@ -452,16 +468,21 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px 16px;
       flex-wrap: wrap;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
+      padding-bottom: 11px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--hairline);
     }
 
+    .station-head > div:not(.segmented-switch) {
+      min-width: 0;
+      flex: 1 1 420px;
+    }
+
     .station-title {
-      margin: 6px 0 0;
-      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      margin: 4px 0 0;
+      font-size: clamp(1.35rem, 1.9vw, 1.68rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -469,14 +490,15 @@
     }
 
     .station-sub {
-      margin: 7px 0 0;
-      font-size: var(--text-body);
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      line-height: 1.45;
       color: var(--ink-muted);
-      max-width: 66ch;
+      max-width: 68ch;
     }
 
     .section-h3 {
-      margin: 4px 0 8px;
+      margin: 3px 0 6px;
       font-size: var(--text-body);
       font-weight: 700;
       color: var(--ink);
@@ -491,9 +513,10 @@
 
     .workbench-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(330px, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.44fr) minmax(300px, 1fr);
+      gap: 18px;
       align-items: start;
+      width: 100%;
     }
 
     .workbench-grid > * {
@@ -509,7 +532,7 @@
       background: var(--card);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--panel-shadow);
     }
 
@@ -518,7 +541,7 @@
       background: var(--well);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 15px;
       box-shadow: var(--well-shadow);
     }
 
@@ -606,8 +629,8 @@
     .stage-viewport {
       position: relative;
       width: 100%;
-      height: 440px;
-      background: radial-gradient(circle at 50% 38%, #F4F2EB 0%, #E7E4DC 68%, #DFDCD2 100%);
+      height: 416px;
+      background: radial-gradient(circle at 50% 44%, #F4F2EB 0%, #E7E4DC 68%, #DFDCD2 100%);
       overflow: hidden;
     }
 
@@ -698,7 +721,7 @@
       box-shadow: 0 0 6px rgba(255, 59, 48, 0.8);
     }
 
-    /* Top-left HUD badge inside 3D bay */
+    /* Top HUD strip inside 3D bay */
     .stage-hud-top {
       position: absolute;
       top: 12px;
@@ -708,8 +731,84 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
       pointer-events: none;
+    }
+
+    /* Bottom HUD strip inside 3D bay (In-Viewport Explode Fader + Camera Controls) */
+    .stage-hud-bottom {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .stage-hud-fader {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      background: rgba(252, 251, 248, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(26, 27, 30, 0.14);
+      border-radius: 999px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 6px 18px -4px rgba(26, 27, 30, 0.15);
+      max-width: 100%;
+    }
+
+    .stage-hud-fader label {
+      font-family: var(--font-mono);
+      font-size: var(--text-index);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .stage-hud-fader input[type="range"] {
+      width: 124px;
+      height: 6px;
+      background: rgba(26, 27, 30, 0.14);
+      border: 1px solid rgba(26, 27, 30, 0.16);
+      border-radius: 999px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+    }
+
+    .stage-hud-fader input[type="range"]::-webkit-slider-thumb {
+      width: 14px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #3C4049 0%, #1B1D22 100%);
+      border: 1px solid #0E0F12;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 5px rgba(26, 27, 30, 0.34);
+    }
+
+    .stage-hud-fader input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #3C4049 0%, #1B1D22 100%);
+      border: 1px solid #0E0F12;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 5px rgba(26, 27, 30, 0.34);
+    }
+
+    .stage-hud-fader .mono-readout {
+      min-width: 3.4ch;
+      text-align: right;
+      font-size: 0.75rem;
     }
 
     .stage-hud-chip {
@@ -736,17 +835,19 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       background: rgba(252, 251, 248, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid var(--hairline-strong);
-      border-radius: 5px;
+      border-radius: 6px;
       font-family: var(--font-mono);
       font-size: var(--text-index);
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink);
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 8px rgba(26, 27, 30, 0.08);
     }
 
     .stage-hud-btn:hover {
@@ -765,36 +866,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .stage-overlay-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      background: var(--card);
-      border-top: 1px solid var(--hairline);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    .slider-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      min-width: 230px;
-    }
-
-    .slider-group label {
-      font-family: var(--font-mono);
-      font-size: var(--text-index);
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      white-space: nowrap;
     }
 
     /* Machined Linear Fader */
@@ -839,8 +910,8 @@
     }
 
     .inspector-box {
-      margin-top: 14px;
-      padding: 15px 18px;
+      margin-top: 10px;
+      padding: 12px 16px;
       background: var(--card);
       border: 1px solid var(--hairline);
       border-left: 4px solid var(--amber);
@@ -853,7 +924,7 @@
     }
 
     .inspector-title {
-      margin: 4px 0 4px;
+      margin: 3px 0 3px;
       font-size: var(--text-body);
       font-weight: 700;
       color: var(--ink);
@@ -861,7 +932,8 @@
 
     .inspector-copy {
       margin: 0;
-      font-size: var(--text-body);
+      font-size: 0.875rem;
+      line-height: 1.45;
       color: var(--ink-muted);
       max-width: 65ch;
     }
@@ -869,16 +941,16 @@
     .session-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-top: 12px;
+      gap: 7px;
+      margin-top: 10px;
     }
 
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 11px 13px;
+      gap: 10px;
+      padding: 9px 12px;
       background: var(--card);
       border: 1px solid var(--hairline);
       border-radius: 8px;
@@ -993,8 +1065,8 @@
     }
 
     .risk-callout {
-      margin-top: 14px;
-      padding: 13px 15px;
+      margin-top: 10px;
+      padding: 10px 13px;
       border-radius: 8px;
       border: 1px solid var(--hairline);
       background: var(--card);
@@ -2220,6 +2292,15 @@
         height: 320px;
       }
 
+      .stage-hud-fader {
+        padding: 5px 10px;
+        gap: 8px;
+      }
+
+      .stage-hud-fader input[type="range"] {
+        width: 88px;
+      }
+
       .callout-pin {
         font-size: 9px;
         padding: 3px 6px;
@@ -2381,7 +2462,7 @@
 
               <div id="svg-fallback" class="svg-fallback-stage" aria-label="Interactive SVG fallback diagram of the shared cloud desk">
                 <svg viewBox="0 0 640 360" width="100%" height="100%" role="img" aria-label="Shared cloud computer slab with three worker bots">
-                  <rect x="40" y="190" width="380" height="110" rx="14" fill="#EAE7DF" stroke="#8C8980" stroke-width="2" class="svg-pick" data-pick="slab" style="cursor:pointer"/>
+                  <rect x="40" y="190" width="380" height="110" rx="14" fill="#D6D3CB" stroke="#3A3D40" stroke-width="2" class="svg-pick" data-pick="slab" style="cursor:pointer"/>
                   <text x="58" y="278" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#1A1B1E">SHARED CLOUD COMPUTER (SINGLE PERIMETER)</text>
                   <g class="svg-pick" data-pick="gtm" style="cursor:pointer">
                     <rect x="70" y="124" width="90" height="72" rx="10" fill="#E69500" stroke="#1A1B1E" stroke-width="2"/>
@@ -2409,17 +2490,17 @@
                   </g>
                 </svg>
               </div>
-            </div>
 
-            <div class="stage-overlay-bar">
-              <div class="slider-group">
-                <label for="explode-slider">Explode View</label>
-                <input type="range" id="explode-slider" min="0" max="100" value="22">
-                <span id="explode-val" class="mono-readout">22%</span>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" id="reset-orbit-btn" class="utility-btn">Reset view</button>
-                <button type="button" id="inspect-cycle-btn" class="utility-btn">Cycle module focus</button>
+              <div class="stage-hud-bottom">
+                <div class="stage-hud-fader">
+                  <label for="explode-slider">Explode View</label>
+                  <input type="range" id="explode-slider" min="0" max="100" value="22">
+                  <span id="explode-val" class="mono-readout">22%</span>
+                </div>
+                <div style="display:flex; gap:6px; pointer-events:auto;">
+                  <button type="button" id="reset-orbit-btn" class="stage-hud-btn">Reset view</button>
+                  <button type="button" id="inspect-cycle-btn" class="stage-hud-btn">Cycle focus</button>
+                </div>
               </div>
             </div>
           </div>
@@ -3553,9 +3634,9 @@
         scene.environment = studioEnvRT.texture;
         pmrem.dispose();
 
-        // 3. Orthographic Isometric Camera
+        // 3. Orthographic Isometric Camera (Dead-center vertical framing)
         const aspect = width / height;
-        const frustum = 7.4;
+        const frustum = 6.95;
         const camera = new THREE.OrthographicCamera(
           (-frustum * aspect) / 2,
           (frustum * aspect) / 2,
@@ -3564,15 +3645,15 @@
           0.1,
           60
         );
-        const baseCamPos = new THREE.Vector3(9.4, 8.2, 9.6);
+        const baseCamPos = new THREE.Vector3(9.6, 8.1, 9.8);
         camera.position.copy(baseCamPos);
-        camera.lookAt(0.2, 0.35, 0.15);
+        camera.lookAt(0.45, 0.04, 0.34);
 
         // 4. 3-Point Studio Light Rig
         const hemiLight = new THREE.HemisphereLight(0xFFFDF8, 0xC6C0B4, 0.85);
         scene.add(hemiLight);
 
-        const keyLight = new THREE.DirectionalLight(0xFFF5E4, 1.85);
+        const keyLight = new THREE.DirectionalLight(0xFFF5E4, 1.9);
         keyLight.position.set(6.8, 12.5, 6.2);
         keyLight.castShadow = true;
         keyLight.shadow.mapSize.set(2048, 2048);
@@ -3684,20 +3765,20 @@
         rigGroup = new THREE.Group();
         scene.add(rigGroup);
 
-        // 5. Matte Ceramic Baseplate (#EAE7DF) + Subtle Drafting Grid + Real Contact Shadows
+        // 5. Matte Ceramic Baseplate (#EAE7DF) + Subtle Drafting Grid + Real Contact Shadows (0.22)
         const baseplateY = -0.78;
         const baseplateMesh = new THREE.Mesh(
-          createBeveledBlock(9.8, 0.22, 6.2, 0.36, 0.05),
+          createBeveledBlock(9.2, 0.22, 5.5, 0.34, 0.05),
           ceramicMat(0xEAE7DF, 0.84)
         );
-        baseplateMesh.position.set(0.45, baseplateY - 0.11, 0.25);
+        baseplateMesh.position.set(0.35, baseplateY - 0.11, 0.22);
         baseplateMesh.receiveShadow = true;
         rigGroup.add(baseplateMesh);
 
         // Subtle architectural drafting grid etched on baseplate surface
         const gridPoints = [];
-        const gxMin = -4.1, gxMax = 5.0, gzMin = -2.55, gzMax = 3.05;
-        const gridStep = 0.65;
+        const gxMin = -3.95, gxMax = 4.65, gzMin = -2.25, gzMax = 2.70;
+        const gridStep = 0.62;
         for (let x = gxMin; x <= gxMax + 0.01; x += gridStep) {
           gridPoints.push(new THREE.Vector3(x, baseplateY + 0.002, gzMin), new THREE.Vector3(x, baseplateY + 0.002, gzMax));
         }
@@ -3707,31 +3788,31 @@
         const gridGeo = new THREE.BufferGeometry().setFromPoints(gridPoints);
         const gridLines = new THREE.LineSegments(
           gridGeo,
-          new THREE.LineBasicMaterial({ color: 0xCAC5B8, transparent: true, opacity: 0.55 })
+          new THREE.LineBasicMaterial({ color: 0xC4BFB2, transparent: true, opacity: 0.52 })
         );
         rigGroup.add(gridLines);
 
-        // Dedicated ShadowMaterial plane for crisp soft contact shadows
+        // Dedicated ShadowMaterial plane for crisp grounded contact shadows (opacity: 0.22)
         const shadowCatcher = new THREE.Mesh(
-          new THREE.PlaneGeometry(9.6, 6.0),
-          new THREE.ShadowMaterial({ opacity: 0.14 })
+          new THREE.PlaneGeometry(9.0, 5.3),
+          new THREE.ShadowMaterial({ opacity: 0.22 })
         );
         shadowCatcher.rotation.x = -Math.PI / 2;
-        shadowCatcher.position.set(0.45, baseplateY + 0.005, 0.25);
+        shadowCatcher.position.set(0.35, baseplateY + 0.005, 0.22);
         shadowCatcher.receiveShadow = true;
         rigGroup.add(shadowCatcher);
 
-        // 6. Sculpted Shared Cloud Computer Slab (Plinth + Corner Feet + Louvers + Trust Ring)
-        const slabCenter = new THREE.Vector3(-1.35, -0.34, 0.28);
+        // 6. Sculpted Shared Cloud Computer Slab (High-contrast #D6D3CB chassis + #3A3D40 anodized deck/trim)
+        const slabCenter = new THREE.Vector3(-1.35, -0.34, 0.24);
         const slabBodyGroup = new THREE.Group();
         slabBodyGroup.position.copy(slabCenter);
         slabBodyGroup.userData = { pickId: 'slab', baseY: slabCenter.y };
         rigGroup.add(slabBodyGroup);
 
-        // Beveled ceramic main chassis
+        // Beveled warm-stone chassis (#D6D3CB)
         const slabMesh = new THREE.Mesh(
-          createBeveledBlock(4.7, 0.56, 2.95, 0.28, 0.065),
-          ceramicMat(0xF2EFE7, 0.80)
+          createBeveledBlock(4.64, 0.54, 2.86, 0.26, 0.06),
+          ceramicMat(0xD6D3CB, 0.78)
         );
         slabMesh.castShadow = true;
         slabMesh.receiveShadow = true;
@@ -3739,10 +3820,21 @@
         slabBodyGroup.add(slabMesh);
         pickables.push(slabMesh);
 
-        // Recessed brushed-aluminum top deck tray on the slab
+        // Warm-graphite anodized trim belt around chassis midsection (#3A3D40)
+        const slabTrimBelt = new THREE.Mesh(
+          createHollowFrame(4.70, 2.92, 0.075, 0.09, 0.27, 0.015),
+          aluminumMat(0x3A3D40, 0.42)
+        );
+        slabTrimBelt.position.y = 0.08;
+        slabTrimBelt.castShadow = true;
+        slabTrimBelt.userData = { pickId: 'slab', parentGroup: slabBodyGroup };
+        slabBodyGroup.add(slabTrimBelt);
+        pickables.push(slabTrimBelt);
+
+        // Dark anodized-slate top deck tray (#3A3D40) so bright white ceramic workers pop with crisp contrast
         const slabDeck = new THREE.Mesh(
-          createBeveledBlock(4.24, 0.08, 2.46, 0.18, 0.02),
-          aluminumMat(0xD8D5CC, 0.44)
+          createBeveledBlock(4.22, 0.09, 2.40, 0.18, 0.022),
+          aluminumMat(0x3A3D40, 0.42)
         );
         slabDeck.position.y = 0.285;
         slabDeck.receiveShadow = true;
@@ -3752,8 +3844,8 @@
 
         // 4 Machined aluminum feet
         const footGeo = new THREE.CylinderGeometry(0.16, 0.19, 0.18, 24);
-        const footMat = aluminumMat(0x9FA5B0, 0.36);
-        [[-1.95, -1.12], [1.95, -1.12], [-1.95, 1.12], [1.95, 1.12]].forEach(([fx, fz]) => {
+        const footMat = aluminumMat(0x6D727C, 0.36);
+        [[-1.92, -1.08], [1.92, -1.08], [-1.92, 1.08], [1.92, 1.08]].forEach(([fx, fz]) => {
           const foot = new THREE.Mesh(footGeo, footMat);
           foot.position.set(fx, -0.35, fz);
           foot.castShadow = true;
@@ -3762,11 +3854,11 @@
 
         // Front acoustic / cooling capsule louvers on the shared slab
         const louverGeo = new THREE.CapsuleGeometry(0.032, 0.24, 6, 12);
-        const louverMat = aluminumMat(0x3D414A, 0.42);
+        const louverMat = aluminumMat(0x2B2E33, 0.42);
         for (let i = 0; i < 6; i++) {
           const lv = new THREE.Mesh(louverGeo, louverMat);
           lv.rotation.z = Math.PI / 2;
-          lv.position.set(-1.5 + i * 0.45, -0.02, 1.48);
+          lv.position.set(-1.48 + i * 0.45, -0.06, 1.44);
           slabBodyGroup.add(lv);
         }
 
@@ -3774,13 +3866,13 @@
         perimeterMat = new THREE.MeshPhysicalMaterial({
           color: 0x147346,
           emissive: 0x147346,
-          emissiveIntensity: 0.32,
-          roughness: 0.38,
+          emissiveIntensity: 0.34,
+          roughness: 0.36,
           metalness: 0.15,
           clearcoat: 0.4
         });
         const perimRing = new THREE.Mesh(
-          createHollowFrame(5.16, 3.42, 0.14, 0.08, 0.34, 0.025),
+          createHollowFrame(5.10, 3.32, 0.14, 0.08, 0.32, 0.025),
           perimeterMat
         );
         perimRing.position.set(slabCenter.x, baseplateY + 0.075, slabCenter.z);
@@ -3790,34 +3882,34 @@
 
         // Pin anchor for Shared Slab
         const slabPinAnchor = new THREE.Object3D();
-        slabPinAnchor.position.set(0, 0.22, 1.48);
+        slabPinAnchor.position.set(-0.35, 0.12, 1.44);
         slabBodyGroup.add(slabPinAnchor);
 
         // 7. Three Sculpted Worker Hardware Modules (GTM, Research, Ops/CLI) + Explode Guide-Lines
         const workerDefs = [
-          { id: 'gtm', label: 'GTM BOT', x: -2.72, z: 0.28, body: 0xFAF8F2, cap: 0xE69500, knobColor: 0x25272E },
-          { id: 'research', label: 'RESEARCH', x: -1.35, z: 0.28, body: 0xFAF8F2, cap: 0x9DA4B2, knobColor: 0xE69500 },
-          { id: 'ops', label: 'OPS / CLI', x: 0.02, z: 0.28, body: 0x2D3038, cap: 0x1B1D22, knobColor: 0xE69500 }
+          { id: 'gtm', label: 'GTM BOT', x: -2.70, z: 0.24, body: 0xFCFBF8, cap: 0xE69500, knobColor: 0x25272E },
+          { id: 'research', label: 'RESEARCH', x: -1.35, z: 0.24, body: 0xFCFBF8, cap: 0x9DA4B2, knobColor: 0xE69500 },
+          { id: 'ops', label: 'OPS / CLI', x: 0.00, z: 0.24, body: 0x2B2E35, cap: 0x191B20, knobColor: 0xE69500 }
         ];
 
-        const workerBaseY = 0.46;
+        const workerBaseY = 0.47;
 
         workerDefs.forEach((w, idx) => {
-          // Socket ring embedded into the shared slab deck (reveals shared bus when exploded!)
+          // Brushed light-aluminum socket ring embedded into the dark #3A3D40 deck
           const socketRing = new THREE.Mesh(
             new THREE.CylinderGeometry(0.44, 0.48, 0.06, 32),
-            aluminumMat(0x8E939E, 0.38)
+            aluminumMat(0xC6CBD4, 0.34)
           );
-          socketRing.position.set(w.x, -0.02, w.z);
+          socketRing.position.set(w.x, -0.015, w.z);
           socketRing.receiveShadow = true;
           rigGroup.add(socketRing);
 
-          // Inner gold contact pin inside socket
+          // Inner brass/amber contact pin inside socket
           const pinCore = new THREE.Mesh(
             new THREE.CylinderGeometry(0.14, 0.14, 0.08, 20),
-            enamelMat(0xD89B28, 0.32)
+            enamelMat(0xE69500, 0.32)
           );
-          pinCore.position.set(w.x, -0.01, w.z);
+          pinCore.position.set(w.x, -0.005, w.z);
           rigGroup.add(pinCore);
 
           // Vertical dashed Explode View guide-line from socket up to worker
@@ -3826,11 +3918,11 @@
             new THREE.Vector3(0, 1, 0)
           ]);
           const guideMat = new THREE.LineDashedMaterial({
-            color: 0x6E6A60,
+            color: 0x5A5D66,
             dashSize: 0.09,
             gapSize: 0.06,
             transparent: true,
-            opacity: 0.72
+            opacity: 0.8
           });
           const guideLine = new THREE.Line(guideGeo, guideMat);
           guideLine.computeLineDistances();
@@ -3848,7 +3940,7 @@
           // Sculpted beveled enclosure
           const bodyMesh = new THREE.Mesh(
             createBeveledBlock(1.04, 0.88, 1.04, 0.18, 0.055),
-            ceramicMat(w.body, 0.78)
+            ceramicMat(w.body, 0.76)
           );
           bodyMesh.castShadow = true;
           bodyMesh.receiveShadow = true;
@@ -3859,7 +3951,7 @@
           // Beveled enamel / anodized top crown plate
           const capMesh = new THREE.Mesh(
             createBeveledBlock(0.96, 0.15, 0.96, 0.15, 0.03),
-            enamelMat(w.cap, 0.40)
+            enamelMat(w.cap, 0.38)
           );
           capMesh.position.y = 0.48;
           capMesh.castShadow = true;
@@ -3941,9 +4033,9 @@
 
         // 8. Frosted-Glass Guardrail Gates + Brushed Aluminum Stanchions + Resource Pods + Fiber Tubes
         const nodeDefs = [
-          { id: 'browser', label: 'BROWSER', pos: [3.35, -0.14, -1.62], color: 0xF7F5EE, ring: 0x9BA2B0, gateKey: 'banfin' },
-          { id: 'cli', label: 'CLI / FILES', pos: [3.68, -0.14, 0.28], color: 0x2F333C, ring: 0xE69500, gateKey: 'cli' },
-          { id: 'apps', label: 'EXT. APPS', pos: [3.30, -0.14, 2.18], color: 0xE69500, ring: 0x25272E, gateKey: 'email' }
+          { id: 'browser', label: 'BROWSER', pos: [3.22, -0.14, -1.36], color: 0xFCFBF8, ring: 0x6F7684, gateKey: 'banfin' },
+          { id: 'cli', label: 'CLI / FILES', pos: [3.50, -0.14, 0.24], color: 0x2F333C, ring: 0xE69500, gateKey: 'cli' },
+          { id: 'apps', label: 'EXT. APPS', pos: [3.16, -0.14, 1.78], color: 0xE69500, ring: 0x25272E, gateKey: 'email' }
         ];
 
         const podPinAnchors = {};
@@ -4137,7 +4229,7 @@
           if (REDUCED_MOTION || !window.gsap) return;
           const worker = workerAssemblies.find(w => w.id === pickId);
           if (worker) {
-            const lift = (state.explode / 100) * 1.45;
+            const lift = (state.explode / 100) * 1.15;
             const targetY = worker.group.userData.baseY + lift + worker.index * lift * 0.14;
             window.gsap.fromTo(worker.group.position, { y: targetY + 0.36 }, { y: targetY, duration: 0.52, ease: 'back.out(1.7)' });
             return;
@@ -4300,8 +4392,8 @@
                 projVec.project(camera);
                 const sx = (projVec.x * 0.5 + 0.5) * vw;
                 const sy = (-projVec.y * 0.5 + 0.5) * vh;
-                const clampedX = Math.max(46, Math.min(vw - 46, sx));
-                const clampedY = Math.max(44, Math.min(vh - 20, sy));
+                const clampedX = Math.max(48, Math.min(vw - 48, sx));
+                const clampedY = Math.max(46, Math.min(vh - 60, sy));
                 pb.el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) translate(-50%, -50%)`;
               });
             }
@@ -4339,7 +4431,7 @@
 
       if (!threeReady) return;
 
-      const lift = (state.explode / 100) * 1.48;
+      const lift = (state.explode / 100) * 1.15;
       workerAssemblies.forEach((w) => {
         const targetY = w.group.userData.baseY + lift + (w.index * lift * 0.14);
         if (!REDUCED_MOTION && window.gsap) {
